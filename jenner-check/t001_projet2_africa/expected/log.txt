@@ -1,0 +1,189 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          libname Data '.' ;
+NOTE: Libref DATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5037d2392e624c5d9f667c48b3355baa
+5          data Data.data_p2 ;
+6          infile datalines delimiter="	" firstobs=2;
+7           length pays $12 Religion $ 12 lang $ 12 ;
+8          input  id	Pays $	Pop	PIB	lang	$ Religion $;
+9          datalines;
+63         ;
+64         run;
+NOTE: Invalid data for PIB in line 34 25-29.
+RULE:     ----+----1----+----2----+----3----+----4----+----5
+34  CHAR  25.South Sudan.12519000.13,07.Arabic.Christianity
+    ZONE  3305677625766603333333303323304766660467677666677
+    NUMR  2593F54803541E912519000913C079121293938293491E949
+pays=South Sudan Religion=Christianity lang=Arabic id=25 Pop=12519000 PIB=. _ERROR_=1 _N_=25
+NOTE: Invalid data for PIB in line 35 20-23.
+35  CHAR  26.Rwanda.11324000.7,89.Rwanda .Christianity
+    ZONE  33057666603333333303233057666620467677666677
+    NUMR  269271E4191132400097C899271E410938293491E949
+pays=Rwanda Religion=Christianity lang=Rwanda id=26 Pop=11324000 PIB=. _ERROR_=1 _N_=26
+NOTE: Invalid data for PIB in line 37 21-22.
+37  CHAR  28.Somalia.10972000.--.Somali.Islam
+    ZONE  33056666660333333330220566666047666
+    NUMR  2893FD1C919109720009DD93FD1C9993C1D
+pays=Somalia Religion=Islam lang=Somali id=28 Pop=10972000 PIB=. _ERROR_=1 _N_=28
+NOTE: Invalid data for PIB in line 48 20-24.
+48  CHAR  39.Namibia.2281000.13,43.English.Christianity
+    ZONE  330466666603333333033233046666760467677666677
+    NUMR  399E1D929192281000913C4395E7C938938293491E949
+pays=Namibia Religion=Christianity lang=English id=39 Pop=2281000 PIB=. _ERROR_=1 _N_=39
+NOTE: Invalid data for PIB in line 50 19-23.
+50  CHAR  41.Gambia.2022000.0,807.English.Islam
+    ZONE  3304666660333333303233304666676047666
+    NUMR  41971D2919202200090C80795E7C938993C1D
+pays=Gambia Religion=Islam lang=English id=41 Pop=2022000 PIB=. _ERROR_=1 _N_=41
+NOTE: Invalid data for PIB in line 56 22-24.
+56  CHAR  47.Swaziland.1119000.3,4.English .Christianity
+    ZONE  3305767666660333333303230466667620467677666677
+    NUMR  479371A9C1E49111900093C495E7C9380938293491E949
+pays=Swaziland Religion=Christianity lang=English id=47 Pop=1119000 PIB=. _ERROR_=1 _N_=47
+NOTE: Invalid data for PIB in line 58 19-23.
+58  CHAR  49.Comoros.783000.0,648.Arabic.Islam
+    ZONE  330466676703333330323330476666047666
+    NUMR  4993FDF2F3978300090C6489121293993C1D
+pays=Comoros Religion=Islam lang=Arabic id=49 Pop=783000 PIB=. _ERROR_=1 _N_=49
+NOTE: Invalid data for PIB in line 60 39-43.
+60  CHAR  51.S...o Tom... and Pr...ncipe.194000.0,335.Portuguese.Christianity
+    ZONE  3305EBB62566EBB2666257EBB666760333333032333056777676760467677666677
+    NUMR  5193FFDF04FDFFD01E4002FFDE3905919400090C33590F24575535938293491E949
+pays=S�o Tom� Religion=Christianity lang=Portuguese id=51 Pop=194000 PIB=. _ERROR_=1 _N_=51
+
+NOTE: The data set DATA.DATA_P2 has 52 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65         /*			A  3   */
+66         DATA Data.Africa_A;
+67         length Country $ 11  ;
+68         input Country $ Pop Lang $ GDP ;
+69         datalines ;
+75         ;
+76         run;
+
+NOTE: The data set DATA.AFRICA_A has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77          /*******           4      *******/
+78         libname New_L '.' ;
+NOTE: Libref NEW_L refers to the same physical library as DATA.
+NOTE: Libref NEW_L was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5037d2392e624c5d9f667c48b3355baa
+79         data New_L.Data_P2_10 ;
+80         set Data.data_p2 (obs=10);
+81         run;
+
+NOTE: There were 10 observations read from the data set DATA.DATA_P2.
+NOTE: The data set NEW_L.DATA_P2_10 has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82         /****				B 1				******/
+83         proc means data =data.data_p2 sum;
+84         var   Pop;
+85         class Religion;
+86         where Religion ="Islam" ;
+87         run;
+NOTE: There were 22 observations read from the data set DATA.DATA_P2.
+      WHERE Religion='Islam';
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         /****				B 2				******/
+89         data Data.data_p2 ;
+90         set Data.data_p2;
+91         keep id	Pays 	Pop	PIB	lang	  Religion  pib_p ;
+92         pib_p =  PIB/POP ;
+93
+94         run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      8 at 92:13
+
+NOTE: There were 52 observations read from the data set DATA.DATA_P2.
+NOTE: The data set DATA.DATA_P2 has 52 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95         proc means data =Data.data_p2   ;
+96         class Pays;
+97         var pib_p;
+98         where lang ="Portuguese" ;
+99         run;
+NOTE: There were 5 observations read from the data set DATA.DATA_P2.
+      WHERE lang='Portuguese';
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100        /****				B 3				*****/
+101        proc freq data =Data.data_p2;
+102        tables lang;
+103        run;
+NOTE: There were 52 observations read from the data set DATA.DATA_P2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104        /****				B 4				*****/
+105
+106        proc means data =Data.data_p2  mean;
+107         class lang   Religion pays ;
+108         var pib_p ;
+109        where lang = "French" and Religion ="Islam";
+110        run;
+NOTE: There were 9 observations read from the data set DATA.DATA_P2.
+      WHERE (lang='French') and (Religion='Islam');
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112
+113        /******  C1       ******/
+114        proc freq  data =data.data_p2 ;
+115
+116        tables lang;
+117        run;
+NOTE: There were 52 observations read from the data set DATA.DATA_P2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+118
+119
+120        /********* C2      ****/
+121
+122        proc freq  data =data.data_p2 ;
+123
+124        tables religion;
+125        run;
+NOTE: There were 52 observations read from the data set DATA.DATA_P2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+126

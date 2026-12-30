@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T05:41:51.435676Z",
+  "_captured_run_id": "r_90370bba3b6f40f9ba2b0f4bcc594b1d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.AFRICA has 19 observations and 6 variables.",
+    "NOTE: PROCEDURE FREQ used (Total process time):",
+    "NOTE: PROCEDURE MEANS used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

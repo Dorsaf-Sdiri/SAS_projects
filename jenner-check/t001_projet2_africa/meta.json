@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_projet2_africa",
+  "source_file": "Projet 2/Projet_2 (1).sas",
+  "source_blob_sha": "239ea3d9ba8c9dc06d3160b5c98f86f83978fdbe",
+  "source_commit": "2ed2a6e4ffd8565e9943fbbc728bca86512e8324",
+  "notes": "Projet 2 script (A3 through C2); data_p2.txt inlined as datalines in place of the infile, libname path set to the working directory"
+}

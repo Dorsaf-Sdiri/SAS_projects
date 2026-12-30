@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_projet1_africa",
+  "source_file": "Projet 1/Projet_1.sas",
+  "source_blob_sha": "cb4c27c7d74aed8915fd513fe94afef415da19ec",
+  "source_commit": "2ed2a6e4ffd8565e9943fbbc728bca86512e8324",
+  "notes": "Projet 1 data step, PROC FREQ and the French/English PROC MEANS; African_Data.csv inlined as datalines in place of the infile"
+}
