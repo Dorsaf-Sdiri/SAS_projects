@@ -1,0 +1,98 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          Data Examples;
+5          informat books $char10.
+6          price comma8.
+7          City $upcase8.
+8          profit percent2.
+9          open_time TIME5.;
+10         input books price city profit open_time ;
+11         datalines ;
+16         ;
+17         run ;
+
+NOTE: The data set WORK.EXAMPLES has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18         data Examples;
+19         input Code Langue $ birthdate salaire grade;
+20         datalines;
+25         ;
+26         run;
+
+NOTE: The data set WORK.EXAMPLES has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         proc format ;
+29         value $lg 'ARB' ='Arabe'
+30         'FRA' = 'français'
+31         'ANG' = 'Anglais' ;
+32         value grade
+33         0= 'BAC'
+34         1= 'BAC + 1'
+35         2= 'BAC + 2';
+36         run;
+NOTE: Format $LG has been output.
+NOTE: Format GRADE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         data pays ;
+38         input code_ville ville $ PIB ;
+39         datalines;
+44         ;
+45         run;
+
+NOTE: The data set WORK.PAYS has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46         data pop_pays;
+47         input code_ville pop_1990 pop_2010;
+48         datalines;
+53         ;
+54         run;
+
+NOTE: The data set WORK.POP_PAYS has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55         proc sql;
+56         create table details_pop as
+57         select *
+58         from pays,pop_pays
+59         where pays.code_ville =pop_pays.code_ville
+60         order by pays.code_ville;
+WARNING: Variable code_ville already exists on file WORK.DETAILS_POP.
+NOTE: Table WORK.DETAILS_POP created, with 4 rows and 5 columns.
+61         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+62         proc sql;
+63         select *
+64         from work.details_pop
+65         where pop_1990> 50000;
+66         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

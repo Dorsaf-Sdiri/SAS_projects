@@ -1,0 +1,110 @@
+                                                   The Jenner System            05:41 Wednesday, December 30, 2026     1
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Pop
+
+                                                            N
+                                          Religion        Obs             Sum
+                                          -----------------------------------
+                                          Islam            22       569127000
+                                          -----------------------------------
+
+                                                   The Jenner System            05:41 Wednesday, December 30, 2026     2
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : pib_p
+
+                                  N
+                pays            Obs    N            Mean         Std Dev         Minimum         Maximum
+                ----------------------------------------------------------------------------------------
+                Angola            1    1       0.0051884               .       0.0051884       0.0051884
+
+                Cape Verde        1    1       0.0035638               .       0.0035638       0.0035638
+
+                Guinea-Bissa      1    1     0.000571588               .     0.000571588     0.000571588
+
+                Mozambique        1    1     0.000636894               .     0.000636894     0.000636894
+
+                S�o Tom�          1    0               .               .               .               .
+                ----------------------------------------------------------------------------------------
+
+                                                   The Jenner System            05:41 Wednesday, December 30, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            lang          Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            Amharic              1        1.92             1         1.92
+                            Arabic               9       17.31            10        19.23
+                            English             16       30.77            26        50.00
+                            French              13       25.00            39        75.00
+                            Kirundi              1        1.92            40        76.92
+                            Kiswahili            1        1.92            41        78.85
+                            Portuguese           5        9.62            46        88.46
+                            Rwanda               1        1.92            47        90.38
+                            Sesotho              1        1.92            48        92.31
+                            Setswana             1        1.92            49        94.23
+                            Somali               1        1.92            50        96.15
+                            Spanish              1        1.92            51        98.08
+                            Tigrinya             1        1.92            52       100.00
+                                                   The Jenner System            05:41 Wednesday, December 30, 2026     4
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : pib_p
+
+                                                                            N
+                          lang            Religion        pays            Obs            Mean
+                          -------------------------------------------------------------------
+                          French          Islam           Burkina Faso      1     0.000679837
+
+                                                          Chad              1       0.0010181
+
+                                                          Djibouti          1       0.0016462
+
+                                                          Guinea            1     0.000605761
+
+                                                          Ivory Coast       1       0.0014685
+
+                                                          Madagascar        1     0.000459706
+
+                                                          Mali              1     0.000678467
+
+                                                          Niger             1     0.000432680
+
+                                                          Senegal           1       0.0011010
+                          -------------------------------------------------------------------
+
+                                                   The Jenner System            05:41 Wednesday, December 30, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            lang          Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            Amharic              1        1.92             1         1.92
+                            Arabic               9       17.31            10        19.23
+                            English             16       30.77            26        50.00
+                            French              13       25.00            39        75.00
+                            Kirundi              1        1.92            40        76.92
+                            Kiswahili            1        1.92            41        78.85
+                            Portuguese           5        9.62            46        88.46
+                            Rwanda               1        1.92            47        90.38
+                            Sesotho              1        1.92            48        92.31
+                            Setswana             1        1.92            49        94.23
+                            Somali               1        1.92            50        96.15
+                            Spanish              1        1.92            51        98.08
+                            Tigrinya             1        1.92            52       100.00
+                                                   The Jenner System            05:41 Wednesday, December 30, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           Religion        Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           Christianity          29       55.77            29        55.77
+                           Islam                 22       42.31            51        98.08
+                           Other                  1        1.92            52       100.00

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_projet_cours",
+  "source_file": "Projet  cours(après projet 4)/projet cours.sas",
+  "source_blob_sha": "3d5db45d910ab84c8c3e92491d7ebd9859f0442f",
+  "source_commit": "2ed2a6e4ffd8565e9943fbbc728bca86512e8324",
+  "notes": "informats, PROC FORMAT and the PROC SQL join; the data new step with the grade format is omitted; unmodified otherwise"
+}
